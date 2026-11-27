@@ -1,0 +1,30 @@
+{
+  "ten_quan": "Quán Ăn Biển Xanh",
+  "wifi": {"ten": "BienXanh_Guest", "mat_khau": "bienxanh2026"},
+  "mon_an": [
+    {"ten": "Mực nướng sa tế", "gia": 120000, "nhom": "hai_san", "anh": "muc_nuong.jpg", "mo_ta": "Mực ống nướng than, phết sa tế", "thanh_phan": "mực ống, sa tế, ớt, sả", "cay": "cay", "chay": false, "dac_san": true, "con_hang": true, "khau_phan": "1-2 người", "di_ung": ["hải sản"],
+     "ten_goi_khac": ["mực nướng", "mực sa tế", "muc nuong sa te", "muc nuong"]},
+    {"ten": "Mực hấp gừng", "gia": 110000, "nhom": "hai_san", "anh": "muc_hap.jpg", "mo_ta": "Mực lá hấp gừng, hành", "thanh_phan": "mực lá, gừng, hành lá", "cay": "khong_cay", "chay": false, "dac_san": false, "con_hang": true, "khau_phan": "1-2 người", "di_ung": ["hải sản"],
+     "ten_goi_khac": ["mực hấp", "muc hap gung", "muc hap"]},
+    {"ten": "Mực chiên nước mắm", "gia": 115000, "nhom": "hai_san", "anh": "muc_chien.jpg", "mo_ta": "Mực ống chiên giòn sốt nước mắm tỏi", "thanh_phan": "mực ống, nước mắm, tỏi, đường", "cay": "khong_cay", "chay": false, "dac_san": false, "con_hang": true, "khau_phan": "1-2 người", "di_ung": ["hải sản"],
+     "ten_goi_khac": ["mực chiên", "mực chiên mắm", "muc chien nuoc mam", "muc chien"]},
+    {"ten": "Tôm hấp bia", "gia": 150000, "nhom": "hai_san", "anh": "tom_hap.jpg", "mo_ta": "Tôm sú hấp bia, sả", "thanh_phan": "tôm sú, bia, sả, muối tiêu chanh", "cay": "khong_cay", "chay": false, "dac_san": true, "con_hang": true, "khau_phan": "2-3 người", "di_ung": ["hải sản", "cồn"],
+     "ten_goi_khac": ["tôm hấp", "tôm bia", "tom hap bia", "tom hap"]},
+    {"ten": "Nghêu hấp sả", "gia": 65000, "nhom": "hai_san", "anh": "ngheu_hap.jpg", "mo_ta": "Nghêu tươi hấp sả, ớt, lá chanh", "thanh_phan": "nghêu, sả, ớt, lá chanh", "cay": "cay_nhe", "chay": false, "dac_san": false, "con_hang": true, "khau_phan": "1-2 người", "di_ung": ["hải sản"],
+     "ten_goi_khac": ["nghêu hấp", "nghêu", "ngheu hap sa", "ngheu"]},
+    {"ten": "Cá hấp gừng", "gia": 250000, "nhom": "hai_san", "anh": "ca_hap.jpg", "mo_ta": "Cá mú hấp gừng, hành", "thanh_phan": "cá mú, gừng, hành, nước tương", "cay": "khong_cay", "chay": false, "dac_san": true, "con_hang": true, "khau_phan": "3-4 người", "di_ung": ["cá", "đậu nành"],
+     "ten_goi_khac": ["cá hấp", "cá mú hấp", "ca hap gung", "ca hap"]},
+    {"ten": "Lẩu hải sản", "gia": 299000, "nhom": "lau", "anh": "lau_hai_san.jpg", "mo_ta": "Lẩu chua cay tôm, mực, nghêu; có thể nấu nước không cay", "thanh_phan": "tôm, mực, nghêu, cá, rau, bún", "cay": "cay", "chay": false, "dac_san": true, "con_hang": false, "khau_phan": "3-4 người", "di_ung": ["hải sản"],
+     "ten_goi_khac": ["lẩu hs", "lẩu biển", "lau hai san", "lau hs"]},
+    {"ten": "Lẩu cua đồng", "gia": 279000, "nhom": "lau", "anh": "lau_cua.jpg", "mo_ta": "Lẩu cua đồng nấu riêu, rau đồng", "thanh_phan": "cua đồng, cà chua, đậu phụ, rau, bún", "cay": "khong_cay", "chay": false, "dac_san": false, "con_hang": true, "khau_phan": "3-4 người", "di_ung": ["hải sản", "đậu nành"],
+     "ten_goi_khac": ["lẩu cua", "lẩu riêu cua", "lau cua dong", "lau cua"]},
+    {"ten": "Cơm chiên mực", "gia": 75000, "nhom": "com", "anh": "com_chien.jpg", "mo_ta": "Cơm chiên mực, trứng, rau củ", "thanh_phan": "cơm, mực, trứng, cà rốt, đậu", "cay": "khong_cay", "chay": false, "dac_san": false, "con_hang": true, "khau_phan": "1 người", "di_ung": ["hải sản", "trứng"],
+     "ten_goi_khac": ["cơm chiên", "cơm mực", "com chien muc", "com chien"]},
+    {"ten": "Rau muống xào tỏi", "gia": 45000, "nhom": "rau", "anh": "rau_muong.jpg", "mo_ta": "Rau muống xào tỏi", "thanh_phan": "rau muống, tỏi, dầu thực vật", "cay": "khong_cay", "chay": true, "dac_san": false, "con_hang": true, "khau_phan": "2-3 người", "di_ung": [],
+     "ten_goi_khac": ["rau muống", "rau xào", "rau muong xao toi", "rau muong"]},
+    {"ten": "Trà đá", "gia": 8000, "nhom": "do_uong", "anh": "tra_da.jpg", "mo_ta": "Trà xanh pha đá", "thanh_phan": "trà xanh, đá", "cay": "khong_cay", "chay": true, "dac_san": false, "con_hang": true, "khau_phan": "1 ly", "di_ung": [],
+     "ten_goi_khac": ["trà", "tra da", "tra"]},
+    {"ten": "Nước ép cam", "gia": 22000, "nhom": "do_uong", "anh": "nuoc_cam.jpg", "mo_ta": "Cam tươi ép nguyên chất", "thanh_phan": "cam tươi, đá", "cay": "khong_cay", "chay": true, "dac_san": false, "con_hang": true, "khau_phan": "1 ly", "di_ung": [],
+     "ten_goi_khac": ["nước cam", "cam ép", "nuoc ep cam", "nuoc cam", "cam ep"]}
+  ]
+}

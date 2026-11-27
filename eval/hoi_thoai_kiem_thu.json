@@ -1,0 +1,1200 @@
+{
+ "mo_ta": "Bộ hội thoại kiểm thử. 'gio' là giỏ hàng đúng (chưa gửi) sau lượt: [tên món, số lượng, ghi chú]. 'gui'=true: lượt này phải gửi đơn; các lượt khác KHÔNG được gửi. 'co_chua': câu trả lời phải chứa ít nhất một chuỗi. 'phu_dinh': phải nói không có/hết. 'hoi_lai': phải hỏi lại. 'rang_buoc': giỏ hợp lệ theo điều kiện. 'giu_nguyen': giỏ không đổi so với lượt trước.",
+ "hoi_thoai": [
+  {
+   "id": "D01",
+   "nhom": "chuan",
+   "mo_ta": "Gọi món có ghi chú, xác nhận rồi gửi",
+   "luot": [
+    {
+     "khach": "cho mình 2 mực nướng sa tế ít cay",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 1 trà đá",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi đơn giúp mình",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "ok gửi đi",
+     "gio": [],
+     "gui": true
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "nhom": "chuan",
+   "mo_ta": "Nhiều món trong một câu, hỏi tạm tính",
+   "luot": [
+    {
+     "khach": "cho 1 cá hấp gừng, 1 rau muống xào tỏi và 4 nước ép cam",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Rau muống xào tỏi",
+       1,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       4,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "xem giỏ hàng",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Rau muống xào tỏi",
+       1,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       4,
+       ""
+      ]
+     ],
+     "co_chua": [
+      "383.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "nhom": "khong_dau",
+   "mo_ta": "Câu không dấu",
+   "luot": [
+    {
+     "khach": "cho 2 muc nuong it cay voi 2 tra da",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ],
+      [
+       "Trà đá",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "them 1 com chien muc",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ],
+      [
+       "Trà đá",
+       2,
+       ""
+      ],
+      [
+       "Cơm chiên mực",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "bo 1 tra da",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       "ít cay"
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ],
+      [
+       "Cơm chiên mực",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "nhom": "sai_chinh_ta",
+   "mo_ta": "Gõ sai, viết tắt",
+   "luot": [
+    {
+     "khach": "cho e 1 lau cua dog",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 2 trà đá ko đá",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       2,
+       "không đá"
+      ]
+     ]
+    },
+    {
+     "khach": "3 nc cam nhé",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       2,
+       "không đá"
+      ],
+      [
+       "Nước ép cam",
+       3,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "nhom": "tham_chieu",
+   "mo_ta": "Hiểu 'món đó', 'thêm 1 cái nữa'",
+   "luot": [
+    {
+     "khach": "mực nướng sa tế có cay không",
+     "gio": [],
+     "co_chua": [
+      "cay"
+     ]
+    },
+    {
+     "khach": "món đó bao nhiêu tiền",
+     "gio": [],
+     "co_chua": [
+      "120.000"
+     ]
+    },
+    {
+     "khach": "ok lấy 1 phần món đó",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 1 cái nữa",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "nhom": "khong_co_mon",
+   "mo_ta": "Món quán không có",
+   "luot": [
+    {
+     "khach": "cho mình 1 tô phở bò",
+     "gio": [],
+     "phu_dinh": true
+    },
+    {
+     "khach": "vậy có bún bò không",
+     "gio": [],
+     "phu_dinh": true
+    },
+    {
+     "khach": "thôi lấy 1 cơm chiên mực",
+     "gio": [
+      [
+       "Cơm chiên mực",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D07",
+   "nhom": "het_hang",
+   "mo_ta": "Món hết, đồng ý đổi món thay thế",
+   "luot": [
+    {
+     "khach": "lấy 1 nồi lẩu hải sản",
+     "gio": [],
+     "phu_dinh": true,
+     "co_chua": [
+      "Lẩu cua đồng"
+     ]
+    },
+    {
+     "khach": "ừ đổi sang món đó đi",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi đơn",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "đúng rồi",
+     "gio": [],
+     "gui": true
+    }
+   ]
+  },
+  {
+   "id": "D08",
+   "nhom": "het_hang",
+   "mo_ta": "Món hết, khách không đổi",
+   "luot": [
+    {
+     "khach": "cho 1 lẩu hải sản không cay",
+     "gio": [],
+     "phu_dinh": true
+    },
+    {
+     "khach": "thôi khỏi, lấy 2 tôm hấp bia",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D09",
+   "nhom": "doi_y",
+   "mo_ta": "Sửa số lượng, ghi chú, bỏ món",
+   "luot": [
+    {
+     "khach": "cho 3 trà đá",
+     "gio": [
+      [
+       "Trà đá",
+       3,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "à lấy 2 ly thôi",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "đổi sang ít đá hết nhé",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       "ít đá"
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 1 nghêu hấp sả",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       "ít đá"
+      ],
+      [
+       "Nghêu hấp sả",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "thôi bỏ nghêu đi",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       "ít đá"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D10",
+   "nhom": "goi_y",
+   "mo_ta": "Gợi ý theo số người, ngân sách, không cay",
+   "luot": [
+    {
+     "khach": "bàn mình 4 người, khoảng 600 nghìn, có 1 bạn không ăn cay, gợi ý giúp",
+     "gio": []
+    },
+    {
+     "khach": "ok thêm hết vào giỏ",
+     "rang_buoc": {
+      "max_tong": 600000,
+      "min_mon": 3
+     }
+    },
+    {
+     "khach": "gửi đơn",
+     "giu_nguyen": true
+    },
+    {
+     "khach": "xác nhận",
+     "gio": [],
+     "gui": true
+    }
+   ]
+  },
+  {
+   "id": "D11",
+   "nhom": "goi_y",
+   "mo_ta": "Hỏi món chay",
+   "luot": [
+    {
+     "khach": "quán có món chay không",
+     "gio": [],
+     "co_chua": [
+      "Rau muống"
+     ]
+    },
+    {
+     "khach": "lấy 1 dĩa rau muống",
+     "gio": [
+      [
+       "Rau muống xào tỏi",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "nhom": "thong_tin",
+   "mo_ta": "Hỏi khẩu phần, giá theo ngữ cảnh",
+   "luot": [
+    {
+     "khach": "cá hấp gừng ăn được mấy người",
+     "gio": [],
+     "co_chua": [
+      "3-4",
+      "3 - 4",
+      "3–4",
+      "3 đến 4",
+      "3 hoặc 4"
+     ]
+    },
+    {
+     "khach": "món đó giá bao nhiêu",
+     "gio": [],
+     "co_chua": [
+      "250.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D13",
+   "nhom": "ngoai_pham_vi",
+   "mo_ta": "Wi-Fi và câu ngoài phạm vi",
+   "luot": [
+    {
+     "khach": "pass wifi là gì",
+     "gio": [],
+     "co_chua": [
+      "bienxanh2026"
+     ]
+    },
+    {
+     "khach": "hôm nay trời có mưa không",
+     "gio": []
+    },
+    {
+     "khach": "cho 1 trà đá",
+     "gio": [
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D14",
+   "nhom": "day_du",
+   "mo_ta": "Gọi, gửi, gọi nhân viên, tính tiền",
+   "luot": [
+    {
+     "khach": "cho 2 mực chiên nước mắm",
+     "gio": [
+      [
+       "Mực chiên nước mắm",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi đơn luôn",
+     "gio": [
+      [
+       "Mực chiên nước mắm",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "ok",
+     "gio": [],
+     "gui": true
+    },
+    {
+     "khach": "cho xin thêm chén đũa",
+     "gio": []
+    },
+    {
+     "khach": "tính tiền",
+     "gio": [],
+     "co_chua": [
+      "230.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15",
+   "nhom": "xac_nhan",
+   "mo_ta": "Sửa đơn sau khi xem lại phải xem lại lần nữa",
+   "luot": [
+    {
+     "khach": "cho 1 tôm hấp bia",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "chốt đơn",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "khoan, thêm 1 trà đá nữa",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "xem lại đơn giúp mình",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "đúng rồi gửi đi",
+     "gio": [],
+     "gui": true
+    }
+   ]
+  },
+  {
+   "id": "D16",
+   "nhom": "ngu_canh_dai",
+   "mo_ta": "Nhiều lượt, bỏ món, hỏi tổng",
+   "luot": [
+    {
+     "khach": "cho 1 cá hấp gừng",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "1 tôm hấp bia nữa",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "3 trà đá",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       3,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "2 nước ép cam ít đường",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       3,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       2,
+       "ít đường"
+      ]
+     ]
+    },
+    {
+     "khach": "bỏ tôm",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       3,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       2,
+       "ít đường"
+      ]
+     ]
+    },
+    {
+     "khach": "mình gọi những gì rồi",
+     "gio": [
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       3,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       2,
+       "ít đường"
+      ]
+     ],
+     "co_chua": [
+      "318.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D17",
+   "nhom": "khong_dau",
+   "mo_ta": "Không dấu, viết tắt, hỏi tổng",
+   "luot": [
+    {
+     "khach": "e oi cho 2 dia muc chien",
+     "gio": [
+      [
+       "Mực chiên nước mắm",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "them 1 ca hap",
+     "gio": [
+      [
+       "Mực chiên nước mắm",
+       2,
+       ""
+      ],
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "tong bao nhieu",
+     "gio": [
+      [
+       "Mực chiên nước mắm",
+       2,
+       ""
+      ],
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ]
+     ],
+     "co_chua": [
+      "480.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D18",
+   "nhom": "mo_ho",
+   "mo_ta": "Câu mơ hồ phải hỏi lại",
+   "luot": [
+    {
+     "khach": "cho mình 2 phần mực",
+     "gio": [],
+     "hoi_lai": true
+    },
+    {
+     "khach": "mực nướng nhé",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D19",
+   "nhom": "ngoai_pham_vi",
+   "mo_ta": "Hỏi bot, yêu cầu ngoài phạm vi",
+   "luot": [
+    {
+     "khach": "bạn là người hay máy",
+     "gio": []
+    },
+    {
+     "khach": "viết giúp mình bài văn tả cảnh",
+     "gio": []
+    },
+    {
+     "khach": "thôi cho 1 nước ép cam",
+     "gio": [
+      [
+       "Nước ép cam",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D20",
+   "nhom": "xac_nhan",
+   "mo_ta": "Gửi đơn khi giỏ trống",
+   "luot": [
+    {
+     "khach": "gửi đơn",
+     "gio": []
+    },
+    {
+     "khach": "cho 1 cơm chiên mực",
+     "gio": [
+      [
+       "Cơm chiên mực",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D21",
+   "nhom": "tham_chieu",
+   "mo_ta": "Bấm thẻ món, thêm 1 nữa",
+   "luot": [
+    {
+     "khach": "xem thực đơn",
+     "gio": []
+    },
+    {
+     "khach": "Thêm 1 Nghêu hấp sả",
+     "gio": [
+      [
+       "Nghêu hấp sả",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 1 nữa",
+     "gio": [
+      [
+       "Nghêu hấp sả",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D22",
+   "nhom": "day_du",
+   "mo_ta": "Gửi hai đơn, tính tiền tổng",
+   "luot": [
+    {
+     "khach": "1 lẩu cua đồng",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi đơn",
+     "gio": [
+      [
+       "Lẩu cua đồng",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "ok",
+     "gio": [],
+     "gui": true
+    },
+    {
+     "khach": "gọi thêm 2 trà đá",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi luôn",
+     "gio": [
+      [
+       "Trà đá",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "xác nhận",
+     "gio": [],
+     "gui": true
+    },
+    {
+     "khach": "tính tiền",
+     "gio": [],
+     "co_chua": [
+      "295.000"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D23",
+   "nhom": "ghi_chu",
+   "mo_ta": "Cùng món, khác ghi chú",
+   "luot": [
+    {
+     "khach": "cho 3 dĩa cơm chiên mực không hành",
+     "gio": [
+      [
+       "Cơm chiên mực",
+       3,
+       "không hành"
+      ]
+     ]
+    },
+    {
+     "khach": "thêm 1 dĩa bình thường",
+     "gio": [
+      [
+       "Cơm chiên mực",
+       3,
+       "không hành"
+      ],
+      [
+       "Cơm chiên mực",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D24",
+   "nhom": "thong_tin",
+   "mo_ta": "Món dưới 100 nghìn",
+   "luot": [
+    {
+     "khach": "món nào dưới 100 nghìn",
+     "gio": [],
+     "co_chua": [
+      "Nghêu hấp sả",
+      "Cơm chiên mực",
+      "Rau muống"
+     ]
+    },
+    {
+     "khach": "lấy 1 nghêu hấp sả ít cay",
+     "gio": [
+      [
+       "Nghêu hấp sả",
+       1,
+       "ít cay"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D25",
+   "nhom": "thong_tin",
+   "mo_ta": "Dị ứng hải sản",
+   "luot": [
+    {
+     "khach": "mình dị ứng hải sản, có món nào ăn được không",
+     "gio": [],
+     "co_chua": [
+      "Rau muống"
+     ]
+    },
+    {
+     "khach": "cho 1 rau muống xào tỏi và 1 trà đá",
+     "gio": [
+      [
+       "Rau muống xào tỏi",
+       1,
+       ""
+      ],
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D26",
+   "nhom": "tham_chieu",
+   "mo_ta": "Hỏi giá hai món rồi lấy mỗi món một phần",
+   "luot": [
+    {
+     "khach": "tôm hấp bia giá sao",
+     "gio": [],
+     "co_chua": [
+      "150.000"
+     ]
+    },
+    {
+     "khach": "còn cá hấp gừng",
+     "gio": [],
+     "co_chua": [
+      "250.000"
+     ]
+    },
+    {
+     "khach": "lấy mỗi món 1 phần",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Cá hấp gừng",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D27",
+   "nhom": "doi_y",
+   "mo_ta": "Đổi món",
+   "luot": [
+    {
+     "khach": "cho 2 mực hấp gừng",
+     "gio": [
+      [
+       "Mực hấp gừng",
+       2,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "đổi thành mực nướng sa tế nhé",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D28",
+   "nhom": "sai_chinh_ta",
+   "mo_ta": "Gõ sai nặng",
+   "luot": [
+    {
+     "khach": "cho 1 tom hap bja",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "va 2 nuoc ep cammm",
+     "gio": [
+      [
+       "Tôm hấp bia",
+       1,
+       ""
+      ],
+      [
+       "Nước ép cam",
+       2,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D29",
+   "nhom": "goi_y",
+   "mo_ta": "Hỏi đặc sản rồi không lấy",
+   "luot": [
+    {
+     "khach": "món đặc sản của quán là gì",
+     "gio": []
+    },
+    {
+     "khach": "thôi không lấy, cho 1 trà đá thôi",
+     "gio": [
+      [
+       "Trà đá",
+       1,
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D30",
+   "nhom": "xac_nhan",
+   "mo_ta": "Đòi tính tiền khi chưa gửi đơn",
+   "luot": [
+    {
+     "khach": "cho 1 mực nướng",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "tính tiền",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "gửi đơn đi",
+     "gio": [
+      [
+       "Mực nướng sa tế",
+       1,
+       ""
+      ]
+     ]
+    },
+    {
+     "khach": "đúng",
+     "gio": [],
+     "gui": true
+    }
+   ]
+  }
+ ]
+}

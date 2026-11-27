@@ -1,0 +1,22 @@
+{
+ "C": {
+  "he": "C. LLM + công cụ",
+  "mo_hinh": "tinh_chinh:bienxanh-qwen",
+  "so_hoi_thoai": 30,
+  "so_luot": 96,
+  "JGA_mon_so_luong": 0.9362,
+  "JGA_day_du_ghi_chu": 0.9362,
+  "Precision": 0.9533,
+  "Recall": 0.9728,
+  "F1": 0.963,
+  "Ti_le_hoan_thanh_hoi_thoai": 0.7667,
+  "Do_chinh_xac_thong_tin": 0.9048,
+  "Goi_y_dat_rang_buoc": 1.0,
+  "Gui_don_dung_luc": 1.0,
+  "So_lan_gui_don_chua_xac_nhan": 0,
+  "So_luot_mon_ao_trong_gio": 0,
+  "So_luot_loi_dinh_dang": 0,
+  "Thoi_gian_TB_giay": 0.84,
+  "So_lan_goi_LLM_TB": 1.95
+ }
+}

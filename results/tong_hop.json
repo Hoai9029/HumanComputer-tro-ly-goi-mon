@@ -1,0 +1,22 @@
+{
+ "C": {
+  "he": "C. LLM + công cụ",
+  "mo_hinh": "gemini:Gemini Embedding 1",
+  "so_hoi_thoai": 10,
+  "so_luot": 34,
+  "JGA_mon_so_luong": 0.3125,
+  "JGA_day_du_ghi_chu": 0.3125,
+  "Precision": 0,
+  "Recall": 0.0,
+  "F1": 0,
+  "Ti_le_hoan_thanh_hoi_thoai": 0.0,
+  "Do_chinh_xac_thong_tin": 0.0,
+  "Goi_y_dat_rang_buoc": 0.5,
+  "Gui_don_dung_luc": 0.0,
+  "So_lan_gui_don_chua_xac_nhan": 0,
+  "So_luot_mon_ao_trong_gio": 0,
+  "So_luot_loi_dinh_dang": 34,
+  "Thoi_gian_TB_giay": 0.0,
+  "So_lan_goi_LLM_TB": 0.0
+ }
+}

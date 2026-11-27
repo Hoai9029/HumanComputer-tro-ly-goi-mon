@@ -1,0 +1,2 @@
+﻿he,mo_hinh,so_hoi_thoai,so_luot,JGA_mon_so_luong,JGA_day_du_ghi_chu,Precision,Recall,F1,Ti_le_hoan_thanh_hoi_thoai,Do_chinh_xac_thong_tin,Goi_y_dat_rang_buoc,Gui_don_dung_luc,So_lan_gui_don_chua_xac_nhan,So_luot_mon_ao_trong_gio,So_luot_loi_dinh_dang,Thoi_gian_TB_giay,So_lan_goi_LLM_TB
+C. LLM + công cụ,gemini:Gemini Embedding 1,10,34,0.3125,0.3125,0,0.0,0,0.0,0.0,0.5,0.0,0,0,34,0.0,0.0

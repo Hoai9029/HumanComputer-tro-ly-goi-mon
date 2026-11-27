@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý gọi món – Quán Ăn Biển Xanh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0F766E; --primary-light: #E6F4F2; --accent: #C2410C;
+    --bg: #F3F5F6; --text: #1F2933; --muted: #6B7280; --border: #E5E7EB; --ok: #15803D; --err: #B91C1C;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: #DDE3E6; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--text);
+         display: flex; justify-content: center; }
+  .app { width: 100%; max-width: 1040px; height: 100vh; display: flex; gap: 16px; padding: 0; }
+  @media (min-width: 900px) { .app { padding: 20px; } }
+
+  /* ---------- Khung chat ---------- */
+  .chat { flex: 1; min-width: 0; background: #fff; display: flex; flex-direction: column; overflow: hidden; }
+  @media (min-width: 900px) { .chat { border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,.12); max-width: 560px; } }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: #fff; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center; }
+  .title { font-weight: 700; font-size: 16px; }
+  .sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9CA3AF; }
+  .dot.on { background: var(--ok); }
+  .badge { margin-left: auto; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 10px;
+           background: var(--primary-light); color: var(--primary); }
+  .iconbtn { border: none; background: none; color: var(--muted); cursor: pointer; padding: 6px; border-radius: 8px; }
+  .iconbtn:hover { background: var(--bg); }
+
+  #log { flex: 1; overflow-y: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 8px; }
+  #log > * { flex-shrink: 0; }
+  .msg { max-width: 84%; padding: 10px 13px; font-size: 14.5px; line-height: 1.5; white-space: pre-line;
+         word-wrap: break-word; animation: pop .15s ease-out; }
+  .bot { align-self: flex-start; background: var(--bg); border-radius: 16px 16px 16px 4px; }
+  .me { align-self: flex-end; background: var(--primary); color: #fff; border-radius: 16px 16px 4px 16px; }
+  .price { color: var(--accent); font-weight: 600; }
+  .meta { align-self: flex-start; display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin: -2px 0 2px 4px; }
+  .meta button { border: none; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
+  .meta button:hover { color: var(--primary); text-decoration: underline; }
+  .meta .chon { color: var(--primary); font-weight: 600; }
+  .trace { align-self: flex-start; max-width: 92%; font-size: 12px; background: #F8FAFA; border: 1px dashed #C9D3D2;
+           border-radius: 10px; padding: 8px 10px; display: none; font-family: ui-monospace, Consolas, monospace; }
+  .trace.mo { display: block; }
+  .trace div { margin: 3px 0; }
+  .trace b { color: var(--primary); }
+
+  .cards { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 6px; max-width: 100%; scrollbar-width: thin; }
+  .card { flex: 0 0 160px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
+  .card img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .card .b { padding: 8px 9px; display: flex; flex-direction: column; gap: 3px; }
+  .card .n { font-size: 13px; font-weight: 600; line-height: 1.3; min-height: 34px; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; }
+  .card .add { border: none; background: var(--primary); color: #fff; font: inherit; font-size: 12px; font-weight: 600;
+               padding: 4px 9px; border-radius: 12px; cursor: pointer; flex-shrink: 0; }
+  .card .row .price { font-size: 13px; }
+  .card .het { font-size: 11.5px; font-weight: 700; color: var(--err); }
+  .card .sl { font-size: 11.5px; color: var(--muted); }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; align-self: flex-start; }
+  .btn { border: 1.5px solid var(--primary); background: #fff; color: var(--primary); font: inherit; font-size: 13.5px;
+         font-weight: 600; padding: 7px 13px; border-radius: 18px; cursor: pointer; }
+  .btn:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .typing { align-self: flex-start; background: var(--bg); border-radius: 16px; padding: 12px 14px; display: flex; gap: 4px; }
+  .typing span { width: 7px; height: 7px; border-radius: 50%; background: #9CA3AF; animation: blink 1s infinite; }
+  .typing span:nth-child(2) { animation-delay: .15s; } .typing span:nth-child(3) { animation-delay: .3s; }
+  .error { align-self: center; font-size: 12.5px; color: var(--err); background: #FEF2F2; border: 1px solid #FCA5A5;
+           padding: 8px 12px; border-radius: 10px; max-width: 92%; text-align: center; white-space: pre-line; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 14px 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; border: none; background: var(--primary-light); color: var(--primary); font: inherit;
+          font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 16px; cursor: pointer; }
+  .cartbar { display: none; margin: 4px 14px 0; padding: 9px 12px; border-radius: 12px; background: var(--primary);
+             color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; justify-content: space-between; }
+  @media (max-width: 899px) { .cartbar.co { display: flex; } }
+  form { display: flex; gap: 8px; padding: 8px 14px 14px; }
+  #input { flex: 1; border: 1px solid var(--border); background: var(--bg); border-radius: 22px; padding: 11px 16px;
+           font: inherit; font-size: 15px; outline: none; min-width: 0; }
+  #input:focus { border-color: var(--primary); background: #fff; }
+  #send { width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--primary); color: #fff;
+          cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* ---------- Gio hang ---------- */
+  .cart { width: 330px; background: #fff; border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,.12);
+          display: none; flex-direction: column; overflow: hidden; align-self: flex-start; max-height: 100%; }
+  @media (min-width: 900px) { .cart { display: flex; } }
+  .cart.popup { display: flex; position: fixed; inset: auto 0 0 0; width: 100%; border-radius: 20px 20px 0 0;
+                max-height: 75vh; z-index: 10; }
+  .cart h3 { margin: 0; padding: 16px 18px 10px; font-size: 16px; display: flex; justify-content: space-between; }
+  .cart .ds { padding: 0 18px; overflow-y: auto; }
+  .item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--bg); }
+  .item img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
+  .item .t { flex: 1; font-size: 13.5px; }
+  .item .gc { font-size: 12px; color: var(--muted); }
+  .empty { color: var(--muted); font-size: 13.5px; padding: 6px 0 14px; }
+  .tong { padding: 12px 18px; display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid var(--border); }
+  .cart .act { padding: 0 18px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .primary { border: none; background: var(--primary); color: #fff; font: inherit; font-weight: 600; font-size: 14px;
+             padding: 11px; border-radius: 12px; cursor: pointer; }
+  .primary:disabled { background: #9CA3AF; cursor: default; }
+  .sent { font-size: 12.5px; color: var(--ok); }
+  .note { font-size: 11.5px; color: var(--muted); padding: 0 18px 14px; line-height: 1.5; }
+  @keyframes pop { from { transform: translateY(4px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes blink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="chat">
+    <header>
+      <div class="avatar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/></svg>
+      </div>
+      <div style="min-width:0">
+        <div class="title">Trợ lý gọi món</div>
+        <div class="sub"><span class="dot" id="dot"></span><span id="status">Quán Ăn Biển Xanh · Bàn 05</span></div>
+      </div>
+      <span class="badge" id="badge" title="Hệ thống đang dùng">Hệ C</span>
+      <button class="iconbtn" id="reset" title="Bắt đầu cuộc trò chuyện mới">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </header>
+
+    <div id="log"></div>
+
+    <div class="cartbar" id="cartbar"><span id="cartbar-t">Giỏ hàng</span><span>Xem</span></div>
+    <div class="chips">
+      <button class="chip">Xem thực đơn</button>
+      <button class="chip">Có món nào không cay?</button>
+      <button class="chip">Món đặc sản của quán</button>
+      <button class="chip">Gợi ý cho nhóm 4 người khoảng 600 nghìn</button>
+      <button class="chip">Gọi nhân viên</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <input id="input" placeholder="Nhắn cho trợ lý, ví dụ: cho 2 mực nướng ít cay" maxlength="500">
+      <button id="send" type="submit" aria-label="Gửi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <aside class="cart" id="cart">
+    <h3><span>Giỏ hàng · Bàn 05</span><button class="iconbtn" id="dong" style="display:none">Đóng</button></h3>
+    <div class="ds" id="ds"><div class="empty">Chưa có món nào.</div></div>
+    <div class="tong"><span>Tạm tính</span><span class="price" id="tong">0đ</span></div>
+    <div class="act">
+      <button class="primary" id="guidon" disabled>Gửi đơn</button>
+      <div class="sent" id="sent"></div>
+    </div>
+    <div class="note">Giỏ hàng do hệ thống quản lý từ thực đơn thật. Trợ lý luôn đọc lại đơn và hỏi bạn xác nhận trước khi gửi bếp.</div>
+  </aside>
+</div>
+
+<script>
+  const HE = (new URLSearchParams(location.search).get("he") || "C").toUpperCase() === "B" ? "B" : "C";
+  let SESSION = "ban05_" + Math.random().toString(36).slice(2, 8);
+  const log = document.getElementById("log"), input = document.getElementById("input");
+  const ANH = {};   // ten mon -> anh (lay tu the mon de hien thi trong gio)
+  let dangGui = false;
+  document.getElementById("badge").textContent = "Hệ " + HE;
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const scrollDown = () => { log.scrollTop = log.scrollHeight; };
+  const toMau = s => esc(s).replace(/\*\*(.+?)\*\*/g, "$1").replace(/(\d{1,3}(?:\.\d{3})+\s?đ)/g, '<span class="price">$1</span>');
+
+  function them(el) { log.appendChild(el); scrollDown(); return el; }
+  function tinNhan(text, who) {
+    const d = document.createElement("div");
+    d.className = "msg " + who;
+    if (who === "me") d.textContent = text; else d.innerHTML = toMau(text);
+    return them(d);
+  }
+
+  function theMon(list) {
+    const w = document.createElement("div"); w.className = "cards";
+    list.forEach(m => {
+      ANH[m.ten] = m.anh;
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<img src="${m.anh}" alt="${esc(m.ten)}"><div class="b"><div class="n">${esc(m.ten)}</div>` +
+        (m.so_luong ? `<div class="sl">Gợi ý: ${m.so_luong} phần</div>` : "") +
+        `<div class="row"><span class="price">${m.gia}</span>` +
+        (m.con_hang ? `<button class="add">Thêm</button>` : `<span class="het">Tạm hết</span>`) + `</div></div>`;
+      const nut = c.querySelector(".add");
+      if (nut) nut.onclick = () => gui(`Thêm ${m.so_luong || 1} ${m.ten}`);
+      w.appendChild(c);
+    });
+    them(w);
+  }
+
+  function nutBam(list) {
+    const w = document.createElement("div"); w.className = "buttons";
+    list.forEach(t => {
+      const b = document.createElement("button"); b.className = "btn"; b.textContent = t;
+      b.onclick = () => { w.querySelectorAll("button").forEach(x => x.disabled = true); gui(t); };
+      w.appendChild(b);
+    });
+    them(w);
+  }
+
+  function metaVaTrace(kq) {
+    const meta = document.createElement("div"); meta.className = "meta";
+    const tr = document.createElement("div"); tr.className = "trace";
+    if (kq.trace && kq.trace.length) {
+      tr.innerHTML = kq.trace.map(t => {
+        const ts = Object.entries(t.tham_so || {}).map(([k, v]) => `${k}=${esc(JSON.stringify(v))}`).join(", ");
+        const kqua = t.ket_qua.ket_qua || t.ket_qua.thong_bao || (t.ket_qua.so_mon !== undefined ? t.ket_qua.so_mon + " món" : "ok");
+        return `<div><b>${t.cong_cu}</b>(${ts}) → ${esc(String(kqua))}</div>`;
+      }).join("") + `<div style="color:#6B7280">${kq.so_lan_goi_llm} lần gọi LLM · ${kq.thoi_gian}s</div>`;
+      const xem = document.createElement("button");
+      xem.textContent = `Công cụ đã dùng (${kq.trace.length})`;
+      xem.onclick = () => tr.classList.toggle("mo"); scrollDown();
+      meta.appendChild(xem);
+    }
+    ["Hữu ích", "Chưa đúng"].forEach((nhan, i) => {
+      const b = document.createElement("button"); b.textContent = nhan;
+      b.onclick = () => {
+        meta.querySelectorAll("button").forEach(x => x.classList.remove("chon")); b.classList.add("chon");
+        fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: SESSION, luot: kq.luot || 0, danh_gia: i ? "chua_dung" : "huu_ich" }) });
+      };
+      meta.appendChild(b);
+    });
+    them(meta); them(tr);
+  }
+
+  function capNhatGio(kq) {
+    const ds = document.getElementById("ds"), gio = kq.gio_hang || [];
+    ds.innerHTML = gio.length ? "" : '<div class="empty">Chưa có món nào.</div>';
+    gio.forEach(x => {
+      const it = document.createElement("div"); it.className = "item";
+      it.innerHTML = `<img src="${x.anh || ANH[x.ten] || "/img/anh_bia.jpg"}" alt="">` +
+        `<div class="t"><div><b>${x.so_luong} ×</b> ${esc(x.ten)}</div>` +
+        (x.ghi_chu ? `<div class="gc">${esc(x.ghi_chu)}</div>` : "") + `</div>` +
+        `<div class="price" style="font-size:13.5px">${(x.thanh_tien || 0).toLocaleString("vi-VN")}đ</div>`;
+      ds.appendChild(it);
+    });
+    document.getElementById("tong").textContent = kq.tam_tinh || "0đ";
+    document.getElementById("guidon").disabled = !gio.length;
+    const sl = gio.reduce((s, x) => s + x.so_luong, 0);
+    const bar = document.getElementById("cartbar");
+    bar.classList.toggle("co", sl > 0 || (kq.don_da_gui || []).length > 0);
+    document.getElementById("cartbar-t").textContent = `Giỏ hàng: ${sl} phần · ${kq.tam_tinh}`;
+    const don = kq.don_da_gui || [];
+    document.getElementById("sent").textContent = don.length
+      ? `Đã gửi bếp ${don.length} đơn: ` + don.map(d => "#" + d.ma).join(", ") : "";
+  }
+
+  async function gui(text) {
+    if (dangGui || !text.trim()) return;
+    dangGui = true;
+    tinNhan(text, "me");
+    const t = them(Object.assign(document.createElement("div"), { className: "typing", innerHTML: "<span></span><span></span><span></span>" }));
+    try {
+      const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: SESSION, message: text, he: HE }) });
+      const kq = await res.json();
+      t.remove();
+      if (kq.loi === "llm") {
+        them(Object.assign(document.createElement("div"), { className: "error", textContent: kq.reply +
+          "\nKiểm tra file .env (LLM_PROVIDER, API key, LLM_MODEL) rồi chạy lại server." }));
+        document.getElementById("dot").className = "dot";
+      } else {
+        document.getElementById("dot").className = "dot on";
+        tinNhan(kq.reply, "bot");
+        if (kq.the_mon && kq.the_mon.length) theMon(kq.the_mon);
+        metaVaTrace(kq);
+        if (kq.nut && kq.nut.length) nutBam(kq.nut);
+        capNhatGio(kq);
+      }
+    } catch (e) {
+      t.remove();
+      them(Object.assign(document.createElement("div"), { className: "error",
+        textContent: "Không kết nối được máy chủ. Kiểm tra cửa sổ đang chạy uvicorn." }));
+    }
+    dangGui = false;
+  }
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault(); const v = input.value; input.value = ""; gui(v);
+  });
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => gui(c.textContent));
+  document.getElementById("guidon").onclick = () => gui("Gửi đơn");
+  const cart = document.getElementById("cart"), dong = document.getElementById("dong");
+  document.getElementById("cartbar").onclick = () => { cart.classList.add("popup"); dong.style.display = "block"; };
+  dong.onclick = () => { cart.classList.remove("popup"); dong.style.display = "none"; };
+  document.getElementById("reset").onclick = async () => {
+    await fetch("/api/reset", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ session_id: SESSION }) });
+    SESSION = "ban05_" + Math.random().toString(36).slice(2, 8);
+    log.innerHTML = ""; capNhatGio({ gio_hang: [], tam_tinh: "0đ", don_da_gui: [] }); chao();
+  };
+  function chao() {
+    tinNhan("Xin chào! Mình là trợ lý gọi món của Quán Ăn Biển Xanh. Bạn có thể nhắn tự nhiên như nói với nhân viên, ví dụ \"cho 2 mực nướng ít cay với 1 trà đá\", hoặc nhờ mình gợi ý món theo số người và ngân sách.", "bot");
+    nutBam(["Xem thực đơn", "Gợi ý món", "Gọi nhân viên"]);
+  }
+  fetch("/api/info").then(r => r.json()).then(i => {
+    document.getElementById("status").textContent = "Bàn 05 · " + i.mo_hinh;
+  }).catch(() => {});
+  chao();
+</script>
+</body>
+</html>
